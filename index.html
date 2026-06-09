@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyberpunk Premium Outlet</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-body: #0e1117;
+            --bg-card: #161b22;
+            --text-main: #f0f6fc;
+            --text-sub: #8b949e;
+            --neon-pink: #ff007f;
+            --neon-blue: #00f0ff;
+            --border-glow: #30363d;
+        }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; -webkit-tap-highlight-color: transparent; }
+        body { background-color: var(--bg-body); color: var(--text-main); line-height: 1.5; }
+        header { background: linear-gradient(180deg, #161b22 0%, var(--bg-body) 100%); padding: 3rem 1.25rem; text-align: center; border-bottom: 2px solid var(--neon-blue); }
+        header h1 { font-size: 2.2rem; font-weight: 800; color: #fff; text-shadow: 0 0 10px var(--neon-blue); letter-spacing: -0.5px; }
+        header p { color: var(--neon-pink); font-size: 0.9rem; font-weight: 700; text-transform: uppercase; margin-top: 0.3rem; letter-spacing: 1px; }
+        .main-container { max-width: 1200px; margin: 2.5rem auto; padding: 0 1rem; margin-bottom: 6rem; }
+        .products-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+        .product-card { background-color: var(--bg-card); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid var(--border-glow); position: relative; }
+        
+        /* BADGE LLAMATIVO NEÓN ULTRA-MODERNO */
+        .product-badge { position: absolute; top: 10px; left: 10px; background-color: var(--neon-pink); color: #fff; font-size: 0.65rem; font-weight: 800; padding: 6px 12px; border-radius: 4px; z-index: 10; text-transform: uppercase; letter-spacing: 0.5px; box-shadow: 0 0 12px var(--neon-pink); }
+        
+        .product-img-box { position: relative; width: 100%; padding-top: 100%; background-color: #0d1117; }
+        .product-img-box img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+        .product-info { padding: 1rem; display: flex; flex-direction: column; flex-grow: 1; }
+        .product-name { font-size: 0.9rem; font-weight: 500; color: var(--text-main); margin-bottom: 0.4rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; height: 2.6rem; }
+        .product-price { font-size: 1.2rem; font-weight: 800; color: var(--neon-blue); margin-bottom: 0.8rem; }
+        .btn-whatsapp { display: flex; align-items: center; justify-content: center; gap: 0.4rem; background-color: #238636; color: #fff; text-decoration: none; padding: 0.75rem; border-radius: 8px; font-size: 0.85rem; font-weight: 700; text-align: center; margin-top: auto; box-shadow: 0 4px 12px rgba(35, 134, 54, 0.3); transition: transform 0.2s; }
+        .btn-whatsapp svg { width: 16px; height: 16px; fill: currentColor; }
+        footer { background-color: #161b22; padding: 3rem 1.25rem; text-align: center; border-top: 1px solid var(--border-glow); color: var(--text-sub); font-size: 0.85rem; }
+        .floating-wa { position: fixed; bottom: 24px; right: 24px; background-color: #238636; color: white; width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(0,0,0,0.4); z-index: 100; }
+        .floating-wa svg { width: 24px; height: 24px; fill: white; }
+        @media (min-width: 640px) { .products-grid { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; } }
+        @media (min-width: 1024px) {
+            .products-grid { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+            .product-card { transition: border-color 0.3s, transform 0.3s; }
+            .product-card:hover { border-color: var(--neon-blue); transform: translateY(-4px); }
+            .btn-whatsapp:hover { transform: scale(1.03); background-color: #2ea043; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <h1>Neon Outlet</h1>
+            <p>⚡ Ofertas Flash - Envío Inmediato ⚡</p>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <div class="products-grid">
+
+            <!-- 1 -->
+            <div class="product-card">
+                <div class="product-badge">En Descuento</div>
+                <div class="product-img-box"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80" alt="Pro 1"></div>
+                <div class="product-info">
+                    <h2 class="product-name">Zapatillas Nike Air Force Active</h2>
+                    <p class="product-price">C$1,250</p>
+                    <a href="#" class="btn-whatsapp" data-name="Zapatillas Nike Air Force Active">Ordenar Ya</a>
+                </div>
+            </div>
+
+            <!-- 2 -->
+            <div class="product-card">
+                <div class="product-img-box"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80" alt="Pro 2"></div>
+                <div class="product-info">
+                    <h2 class="product-name">Reloj Minimalist Tan Watch</h2>
+                    <p class="product-price">C$900</p>
+                    <a href="#" class="btn-whatsapp" data-name="Reloj Minimalist Tan Watch">Ordenar Ya</a>
+                </div>
+            </div>
+
+            <!-- 3 -->
+            <div class="product-card">
+                <div class="product-badge">En Descuento</div>
+                <div class="product-img-box"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=80" alt="Pro 3"></div>
+                <div class="product-info">
+                    <h2 class="product-name">Audífonos Studio Bluetooth Black</h2>
+                    <p class="product-price">C$1,400</p>
+                    <a href="#" class="btn-whatsapp" data-name="Audífonos Studio Bluetooth Black">Ordenar Ya</a>
+                </div>
+            </div>
+
+            <!-- 4 -->
+            <div class="product-card">
+                <div class="product-img-box"><img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400&q=80" alt="Pro 4"></div>
+                <div class="product-info">
+                    <h2 class="product-name">Gafas de Sol Urban Retro Style</h2>
+                    <p class="product-price">C$420</p>
+                    <a href="#" class="btn-whatsapp" data-name="Gafas de Sol Urban Retro Style">Ordenar Ya</a>
+                </div>
+            </div>
+
+            <!-- 5 -->
+            <div class="product-card">
+                <div class="product-badge">En Descuento</div>
+                <div class="product-img-box"><img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=400&q=80" alt="Pro 5"></div>
+                <div class="product-info">
+                    <h2 class="product-name">Reloj Analógico Steel Classic</h2>
+                    <p class="product-price">C$890</p>
+                    <a href="#" class="btn-whatsapp" data-name="Reloj Analógico Steel Classic">Ordenar Ya</a>
+                </div>
+            </div>
+
+            <!-- 6 -->
+            <div class="product-card">
+                <div class="product-img-box"><img src="https://images.unsplash.com/photo-1560343090-f0409e92791a?w=400&q=80" alt="Pro 6"></div>
+                <div class="product-info">
+                    <h2 class="product-name">Zapatos de Cuero Oxford Luxury</h2>
+                    <p class="product-price">C$1,950</p>
+                    <a href="#" class="btn-whatsapp" data-name="Zapatos de Cuero Oxford Luxury">Ordenar Ya</a>
+                </div>
+            </div>
+
+            <!-- 7 -->
+            <div class="product-card">
+                <div class="product-badge">En Descuento</div>
+                <div class="product-img-box"><img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=400&q=80" alt="Pro 7"></div>
+                <div class="product-info">
+                    <h2 class="product-name">Cápsulas de Sonido In-Ear Pro</h2>
+                    <p class="product-price">C$680</p>
+                    <a href="#" class="btn-whatsapp" data-name="Cápsulas de Sonido In-Ear Pro">Ordenar Ya</a>
+                </div>
+            </div>
+
+            <!-- 8 -->
+            <div class="product-card">
+                <div class="product-img-box"><img src="https://images.unsplash.com/photo-1509048191080-d2984bad6ae5?w=400&q=80" alt="Pro 8"></div>
+                <div class="product-info">
+                    <h2 class="product-name">Perfume Luxury Gold Cologne</h2>
+                    <p class="product-price">C$1,600</p>
+                    <a href="#" class="btn-whatsapp" data-name="Perfume Luxury Gold Cologne">Ordenar Ya</a>
+                </div>
+            </div>
+
+            <!-- 9 -->
+            <div class="product-card">
+                <div class="product-badge">En Descuento</div>
+                <div class="product-img-box"><img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=400&q=80" alt="Pro 9"></div>
+                <div class="product-info">
+                    <h2 class="product-name">Perfume Imperial Velvet Spray</h2>
+                    <p class="product-price">C$1,450</p>
+                    <a href="#" class="btn-whatsapp" data-name="Perfume Imperial Velvet Spray">Ordenar Ya</a>
+                </div>
+            </div>
+
+            <!-- 10 -->
+            <div class="product-card">
+                <div class="product-img-box"><img src="https://images.unsplash.com/photo-1511556532299-8f662fc26c06?w=400&q=80" alt="Pro 10"></div>
+                <div class="product-info">
+                    <h2 class="product-name">Zapatillas Air Run Pro Neon</h2>
+                    <p class="product-price">C$1,380</p>
+                    <a href="#" class="btn-whatsapp" data-name="Zapatillas Air Run Pro Neon">Ordenar Ya</a>
+                </div>
+            </div>
+
+            <!-- 11 -->
+            <div class="product-card">
+                <div class="product-badge">En Descuento</div>
+                <div class="product-img-box"><img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400&q=80" alt="Pro 11"></div>
+                <div class="product-info">
+                    <h2 class="product-name">Tacones de Moda Velvet Teal</h2>
+                    <p class="product-price">C$1,100</p>
+                    <a href="#" class="btn-whatsapp" data-name="Tacones de Moda Velvet Teal">Ordenar Ya</a>
+                </div>
+            </div>
+
+            <!-- 12 -->
+            <div class="product-card">
+                <div class="product-img-box"><img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=400&q=80" alt="Pro 12"></div>
+                <div class="product-info">
+                    <h2 class="product-name">Zapatillas Soccer Turf Dynamic</h2>
+                    <p class="product-price">C$1,200</p>
+                    <a href="#" class="btn-whatsapp" data-name="Zapatillas Soccer Turf Dynamic">Ordenar Ya</a>
+                </div>
+            </div>
+
+            <!-- 13 -->
+            <div class="product-card">
+                <div class="product-badge">En Descuento</div>
+                <div class="product-img-box"><img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400&q=80" alt="Pro 13"></div>
+                <div class="product-info">
+                    <h2 class="product-name">Zapatillas Rainbow Street Wear</h2>
+                    <p class="product-price">C$1,700</p>
+                    <a href="#" class="btn-whatsapp" data-name="Zapatillas Rainbow Street Wear">Ordenar Ya</a>
+                </div>
+            </div>
+
+            <!-- 14 -->
+            <div class="product-card">
+                <div class="product-img-box"><img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400&q=80" alt="Pro 14"></div>
+                <div class="product-info">
+                    <h2 class="product-name">Zapatos Casuales Premium Leather Suede</h2>
+                    <p class="product-price">C$1,350</p>
+                    <a href="#" class="btn-whatsapp" data-name="Zapatos Casuales Premium Leather Suede">Ordenar Ya</a>
+                </div>
+            </div>
+
+            <!-- 15 -->
+            <div class="product-card">
+                <div class="product-badge">En Descuento</div>
+                <div class="product-img-box"><img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=400&q=80" alt="Pro 15"></div>
+                <div class="product-info">
+                    <h2 class="product-name">Zapatillas Nike Classic White-Red</h2>
+                    <p class="product-price">C$1,150</p>
+                    <a href="#" class="btn-whatsapp" data-name="Zapatillas Nike Classic White-Red">Ordenar Ya</a>
+                </div>
+            </div>
+
+            <!-- 16 -->
+            <div class="product-card">
+                <div class="product-img-box"><img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400&q=80" alt="Pro 16"></div>
+                <div class="product-info">
+                    <h2 class="product-name">Bolso de Mano Elegance Leather</h2>
+                    <p class="product-price">C$2,100</p>
+                    <a href="#" class="btn-whatsapp" data-name="Bolso de Mano Elegance Leather">Ordenar Ya</a>
+                </div>
+            </div>
+
+            <!-- 17 -->
+            <div class="product-card">
+                <div class="product-badge">En Descuento</div>
+                <div class="product-img-box"><img src="https://images.unsplash.com/photo-1607522370275-f14206abe5d3?w=400&q=80" alt="Pro 17"></div>
+                <div class="product-info">
+                    <h2 class="product-name">Zapatillas Urban Red Canvas</h2>
+                    <p class="product-price">C$850</p>
+                    <a href="#" class="btn-whatsapp" data-name="Zapatillas Urban Red Canvas">Ordenar Ya</a>
+                </div>
+            </div>
+
+            <!-- 18 -->
+            <div class="product-card">
+                <div class="product-img-box"><img src="https://images.unsplash.com/photo-1539185441755-769473a23570?w=400&q=80" alt="Pro 18"></div>
+                <div class="product-info">
+                    <h2 class="product-name">Zapatillas Casuales Tan Classic</h2>
+                    <p class="product-price">C$990</p>
+                    <a href="#" class="btn-whatsapp" data-name="Zapatillas Casuales Tan Classic">Ordenar Ya</a>
+                </div>
+            </div>
+
+            <!-- 19 -->
+            <div class="product-card">
+                <div class="product-badge">En Descuento</div>
+                <div class="product-img-box"><img src="https://images.unsplash.com/photo-1515955656352-a1fa3ffcd111?w=400&q=80" alt="Pro 19"></div>
+                <div class="product-info">
+                    <h2 class="product-name">Zapatillas Deportivas Neon Ocean</h2>
+                    <p class="product-price">C$1,420</p>
+                    <a href="#" class="btn-whatsapp" data-name="Zapatillas Deportivas Neon Ocean">Ordenar Ya</a>
+                </div>
+            </div>
+
+            <!-- 20 -->
+            <div class="product-card">
+                <div class="product-img-box"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80" alt="Pro 20"></div>
+                <div class="product-info">
+                    <h2 class="product-name">Zapatillas Active Fire Running</h2>
+                    <p class="product-price">C$1,290</p>
+                    <a href="#" class="btn-whatsapp" data-name="Zapatillas Active Fire Running">Ordenar Ya</a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>Soporte de Ventas Directo: +505 7777-7777</p>
+    </footer>
+
+    <a href="#" class="floating-wa" id="generalWaBtn" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.411 0 11.981 0c3.184.001 6.177 1.242 8.426 3.496 2.249 2.254 3.487 5.251 3.486 8.439-.004 6.634-5.356 11.982-11.926 11.982-2.006-.002-3.975-.508-5.729-1.472L0 24zm6.59-4.846c1.62.962 3.377 1.47 5.32 1.472 5.378 0 9.754-4.372 9.757-9.743.002-2.602-1.012-5.05-2.859-6.898-1.847-1.848-4.3-2.863-6.904-2.864-5.385 0-9.761 4.372-9.764 9.744-.002 2.043.535 4.039 1.556 5.794l-1.023 3.732 3.817-1.001z"/></svg>
+    </a>
+
+    <script>
+        const WA_TEL = "50577777777";
+        document.querySelectorAll('.btn-whatsapp').forEach(b => {
+            b.href = `https://wa.me/${WA_TEL}?text=${encodeURIComponent('Hola! Me interesa comprar el producto: ' + b.getAttribute('data-name'))}`;
+            b.setAttribute('target', '_blank');
+        });
+        document.getElementById('generalWaBtn').href = `https://wa.me/${WA_TEL}?text=${encodeURIComponent('Hola, deseo realizar una consulta general sobre el catálogo neón.')}`;
+    </script>
+</body>
+</html>
