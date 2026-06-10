@@ -3,291 +3,790 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cyberpunk Premium Outlet</title>
+    <title>Catálogo Premium | WhatsApp E-commerce</title>
+    
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <style>
+        /* ==========================================================================
+           1. CONFIGURACIÓN DE VARIABLES Y ESTILOS BASE (Modo Oscuro Premium)
+           ========================================================================== */
         :root {
-            --bg-body: #0e1117;
-            --bg-card: #161b22;
-            --text-main: #f0f6fc;
-            --text-sub: #8b949e;
-            --neon-pink: #ff007f;
-            --neon-blue: #00f0ff;
-            --border-glow: #30363d;
+            --bg-dark: #09090b;
+            --bg-surface: #141416;
+            --bg-surface-hover: #1d1d21;
+            --border-color: rgba(255, 255, 255, 0.06);
+            --text-primary: #f4f4f5;
+            --text-secondary: #a1a1aa;
+            
+            /* Colores de Acento */
+            --wsp-green: #25d366;
+            --wsp-hover: #20ba5a;
+            --accent-blue: #3b82f6;
+            --price-color: #4ade80;
+            
+            /* UX / Estructura */
+            --max-width: 1280px;
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
-        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; -webkit-tap-highlight-color: transparent; }
-        body { background-color: var(--bg-body); color: var(--text-main); line-height: 1.5; }
-        header { background: linear-gradient(180deg, #161b22 0%, var(--bg-body) 100%); padding: 3rem 1.25rem; text-align: center; border-bottom: 2px solid var(--neon-blue); }
-        header h1 { font-size: 2.2rem; font-weight: 800; color: #fff; text-shadow: 0 0 10px var(--neon-blue); letter-spacing: -0.5px; }
-        header p { color: var(--neon-pink); font-size: 0.9rem; font-weight: 700; text-transform: uppercase; margin-top: 0.3rem; letter-spacing: 1px; }
-        .main-container { max-width: 1200px; margin: 2.5rem auto; padding: 0 1rem; margin-bottom: 6rem; }
-        .products-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
-        .product-card { background-color: var(--bg-card); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid var(--border-glow); position: relative; }
-        
-        /* BADGE LLAMATIVO NEÓN ULTRA-MODERNO */
-        .product-badge { position: absolute; top: 10px; left: 10px; background-color: var(--neon-pink); color: #fff; font-size: 0.65rem; font-weight: 800; padding: 6px 12px; border-radius: 4px; z-index: 10; text-transform: uppercase; letter-spacing: 0.5px; box-shadow: 0 0 12px var(--neon-pink); }
-        
-        .product-img-box { position: relative; width: 100%; padding-top: 100%; background-color: #0d1117; }
-        .product-img-box img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
-        .product-info { padding: 1rem; display: flex; flex-direction: column; flex-grow: 1; }
-        .product-name { font-size: 0.9rem; font-weight: 500; color: var(--text-main); margin-bottom: 0.4rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; height: 2.6rem; }
-        .product-price { font-size: 1.2rem; font-weight: 800; color: var(--neon-blue); margin-bottom: 0.8rem; }
-        .btn-whatsapp { display: flex; align-items: center; justify-content: center; gap: 0.4rem; background-color: #238636; color: #fff; text-decoration: none; padding: 0.75rem; border-radius: 8px; font-size: 0.85rem; font-weight: 700; text-align: center; margin-top: auto; box-shadow: 0 4px 12px rgba(35, 134, 54, 0.3); transition: transform 0.2s; }
-        .btn-whatsapp svg { width: 16px; height: 16px; fill: currentColor; }
-        footer { background-color: #161b22; padding: 3rem 1.25rem; text-align: center; border-top: 1px solid var(--border-glow); color: var(--text-sub); font-size: 0.85rem; }
-        .floating-wa { position: fixed; bottom: 24px; right: 24px; background-color: #238636; color: white; width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(0,0,0,0.4); z-index: 100; }
-        .floating-wa svg { width: 24px; height: 24px; fill: white; }
-        @media (min-width: 640px) { .products-grid { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; } }
-        @media (min-width: 1024px) {
-            .products-grid { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
-            .product-card { transition: border-color 0.3s, transform 0.3s; }
-            .product-card:hover { border-color: var(--neon-blue); transform: translateY(-4px); }
-            .btn-whatsapp:hover { transform: scale(1.03); background-color: #2ea043; }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Utilidades de Animación de Entrada */
+        .fade-in-up {
+            animation: fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ==========================================================================
+           2. PORTADA / HERO SECTION
+           ========================================================================== */
+        .hero {
+            position: relative;
+            height: 75vh;
+            min-height: 450px;
+            display: flex;
+            align-items: center;
+            background-size: cover;
+            background-position: center;
+            margin-bottom: 4rem;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, var(--bg-dark) 10%, rgba(9, 9, 11, 0.4) 60%, rgba(9, 9, 11, 0.7) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 650px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.04em;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #ffffff, #d4d4d8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--text-primary);
+            color: var(--bg-dark);
+            padding: 0.875rem 2rem;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 255, 255, 0.1);
+            background-color: #ffffff;
+        }
+
+        /* ==========================================================================
+           3. CARRUSEL / SLIDER DE OFERTAS
+           ========================================================================== */
+        .slider-section {
+            margin-bottom: 5rem;
+        }
+
+        .section-title {
+            font-size: 1.85rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 380px;
+            overflow: hidden;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            background-size: cover;
+            background-position: center;
+            z-index: 1;
+        }
+
+        .slide.active {
+            opacity: 1;
+            z-index: 2;
+        }
+
+        .slide::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, rgba(9,9,11,0.95) 30%, rgba(9,9,11,0.4) 70%, rgba(9,9,11,0.1) 100%);
+        }
+
+        .slide-content {
+            position: relative;
+            z-index: 3;
+            padding: 3rem;
+            max-width: 500px;
+        }
+
+        /* Badges de Estado */
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #fff;
+            padding: 0.35rem 0.75rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .slide h3 {
+            font-size: 2.25rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+        }
+
+        .slide-price {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--price-color);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Controles de Navegación del Slider */
+        .slider-dots {
+            position: absolute;
+            bottom: 20px;
+            right: 30px;
+            display: flex;
+            gap: 8px;
+            z-index: 4;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .dot.active {
+            background-color: var(--text-primary);
+            width: 24px;
+            border-radius: 4px;
+        }
+
+        /* ==========================================================================
+           4. INFO DEL NEGOCIO / TIENDA FÍSICA
+           ========================================================================== */
+        .info-section {
+            margin-bottom: 5rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+
+        .info-details {
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .info-details h3 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .info-details p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .info-meta-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .info-meta-item svg {
+            width: 20px;
+            height: 20px;
+            color: var(--accent-blue);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .info-map-container {
+            width: 100%;
+            height: 100%;
+            min-height: 300px;
+            position: relative;
+        }
+
+        .info-map-container iframe, .info-map-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border: none;
+        }
+
+        /* ==========================================================================
+           5. GRID DE PRODUCTOS (CATÁLOGO principal)
+           ========================================================================== */
+        .catalog-section {
+            margin-bottom: 6rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.6);
+        }
+
+        .img-wrapper {
+            position: relative;
+            width: 100%;
+            padding-top: 100%; /* Relación de aspecto perfecta 1:1 Cuadrada */
+            background-color: #1a1a1e;
+            overflow: hidden;
+        }
+
+        .img-wrapper img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .img-wrapper img {
+            transform: scale(1.05);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            z-index: 3;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.4;
+            margin-bottom: 0.4rem;
+        }
+
+        .product-stock {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .product-stock::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background-color: #e11d48; /* Alerta stock */
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .product-price-row {
+            margin-top: auto;
+            margin-bottom: 1.2rem;
+        }
+
+        .price-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            font-weight: 600;
+            display: block;
+        }
+
+        .price-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--price-color);
+            line-height: 1;
+        }
+
+        /* Botón de conversión directo a WhatsApp */
+        .btn-whatsapp {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background-color: var(--wsp-green);
+            color: #000000;
+            text-decoration: none;
+            padding: 0.8rem 1rem;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: var(--wsp-hover);
+            transform: scale(1.02);
+        }
+
+        .btn-whatsapp svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        /* ==========================================================================
+           6. ELEMENTOS FLOTANTES / FOOTER
+           ========================================================================== */
+        .wsp-floating {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background-color: var(--wsp-green);
+            color: #000;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.4);
+            z-index: 999;
+            transition: var(--transition);
+        }
+
+        .wsp-floating:hover {
+            transform: scale(1.1) rotate(10deg);
+            background-color: var(--wsp-hover);
+        }
+
+        .wsp-floating svg {
+            width: 28px;
+            height: 28px;
+            fill: currentColor;
+        }
+
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 2.5rem 0;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* ==========================================================================
+           7. RESPONSIVE DESIGN
+           ========================================================================== */
+        @media (max-width: 992px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            .info-details {
+                padding: 2rem;
+            }
+            .hero h1 {
+                font-size: 2.75rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                height: 60vh;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .slide-content {
+                padding: 1.5rem;
+            }
+            .slide h3 {
+                font-size: 1.6rem;
+            }
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+                gap: 1rem;
+            }
+            .product-info {
+                padding: 1rem;
+            }
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <div class="header-container">
-            <h1>Neon Outlet</h1>
-            <p>⚡ Ofertas Flash - Envío Inmediato ⚡</p>
+    <!-- PORTADA / HERO SECTION -->
+    <section id="hero-section" class="hero">
+        <div class="container">
+            <div class="hero-content fade-in-up">
+                <h1 id="shop-name">Cargando Tienda...</h1>
+                <p id="shop-slogan">Explora las mejores tendencias globales con envío inmediato.</p>
+                <a href="#catalogo" class="btn-primary">Ver productos</a>
+            </div>
         </div>
-    </header>
+    </section>
 
-    <main class="main-container">
-        <div class="products-grid">
+    <div class="container">
 
-            <!-- 1 -->
-            <div class="product-card">
-                <div class="product-badge">En Descuento</div>
-                <div class="product-img-box"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80" alt="Pro 1"></div>
-                <div class="product-info">
-                    <h2 class="product-name">Zapatillas Nike Air Force Active</h2>
-                    <p class="product-price">C$1,250</p>
-                    <a href="#" class="btn-whatsapp" data-name="Zapatillas Nike Air Force Active">Ordenar Ya</a>
+        <!-- CARRUSEL DE OFERTAS DESTACADAS -->
+        <section class="slider-section">
+            <h2 class="section-title"><span>🔥</span> Destacados de la Semana</h2>
+            <div class="slider-container" id="slider-wrapper">
+                <!-- Se inyecta dinámicamente -->
+            </div>
+        </section>
+
+        <!-- INFORMACIÓN DEL NEGOCIO -->
+        <section class="info-section">
+            <div class="info-grid">
+                <div class="info-details">
+                    <h3>Visítanos en Tienda</h3>
+                    <p>Experimenta la calidad de nuestros productos en persona. Te ofrecemos atención personalizada y asesoría experta.</p>
+                    
+                    <div class="info-meta-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" /></svg>
+                        <span id="info-direccion">Dirección corporativa aquí...</span>
+                    </div>
+                    <div class="info-meta-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
+                        <span id="info-horario">Lunes a Sábado: 8:00 AM - 6:00 PM</span>
+                    </div>
+                </div>
+                <div class="info-map-container" id="info-mapa-box">
+                    <!-- Mapa de Google Maps o Imagen del local -->
                 </div>
             </div>
+        </section>
 
-            <!-- 2 -->
-            <div class="product-card">
-                <div class="product-img-box"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80" alt="Pro 2"></div>
-                <div class="product-info">
-                    <h2 class="product-name">Reloj Minimalist Tan Watch</h2>
-                    <p class="product-price">C$900</p>
-                    <a href="#" class="btn-whatsapp" data-name="Reloj Minimalist Tan Watch">Ordenar Ya</a>
-                </div>
+        <!-- CATÁLOGO DE PRODUCTOS -->
+        <section class="catalog-section" id="catalogo">
+            <h2 class="section-title">🛍️ Nuestro Catálogo</h2>
+            <div class="products-grid" id="grid-productos">
+                <!-- Se inyectan 20 productos dinámicamente -->
             </div>
+        </section>
 
-            <!-- 3 -->
-            <div class="product-card">
-                <div class="product-badge">En Descuento</div>
-                <div class="product-img-box"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=80" alt="Pro 3"></div>
-                <div class="product-info">
-                    <h2 class="product-name">Audífonos Studio Bluetooth Black</h2>
-                    <p class="product-price">C$1,400</p>
-                    <a href="#" class="btn-whatsapp" data-name="Audífonos Studio Bluetooth Black">Ordenar Ya</a>
-                </div>
-            </div>
+    </div>
 
-            <!-- 4 -->
-            <div class="product-card">
-                <div class="product-img-box"><img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400&q=80" alt="Pro 4"></div>
-                <div class="product-info">
-                    <h2 class="product-name">Gafas de Sol Urban Retro Style</h2>
-                    <p class="product-price">C$420</p>
-                    <a href="#" class="btn-whatsapp" data-name="Gafas de Sol Urban Retro Style">Ordenar Ya</a>
-                </div>
-            </div>
-
-            <!-- 5 -->
-            <div class="product-card">
-                <div class="product-badge">En Descuento</div>
-                <div class="product-img-box"><img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=400&q=80" alt="Pro 5"></div>
-                <div class="product-info">
-                    <h2 class="product-name">Reloj Analógico Steel Classic</h2>
-                    <p class="product-price">C$890</p>
-                    <a href="#" class="btn-whatsapp" data-name="Reloj Analógico Steel Classic">Ordenar Ya</a>
-                </div>
-            </div>
-
-            <!-- 6 -->
-            <div class="product-card">
-                <div class="product-img-box"><img src="https://images.unsplash.com/photo-1560343090-f0409e92791a?w=400&q=80" alt="Pro 6"></div>
-                <div class="product-info">
-                    <h2 class="product-name">Zapatos de Cuero Oxford Luxury</h2>
-                    <p class="product-price">C$1,950</p>
-                    <a href="#" class="btn-whatsapp" data-name="Zapatos de Cuero Oxford Luxury">Ordenar Ya</a>
-                </div>
-            </div>
-
-            <!-- 7 -->
-            <div class="product-card">
-                <div class="product-badge">En Descuento</div>
-                <div class="product-img-box"><img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=400&q=80" alt="Pro 7"></div>
-                <div class="product-info">
-                    <h2 class="product-name">Cápsulas de Sonido In-Ear Pro</h2>
-                    <p class="product-price">C$680</p>
-                    <a href="#" class="btn-whatsapp" data-name="Cápsulas de Sonido In-Ear Pro">Ordenar Ya</a>
-                </div>
-            </div>
-
-            <!-- 8 -->
-            <div class="product-card">
-                <div class="product-img-box"><img src="https://images.unsplash.com/photo-1509048191080-d2984bad6ae5?w=400&q=80" alt="Pro 8"></div>
-                <div class="product-info">
-                    <h2 class="product-name">Perfume Luxury Gold Cologne</h2>
-                    <p class="product-price">C$1,600</p>
-                    <a href="#" class="btn-whatsapp" data-name="Perfume Luxury Gold Cologne">Ordenar Ya</a>
-                </div>
-            </div>
-
-            <!-- 9 -->
-            <div class="product-card">
-                <div class="product-badge">En Descuento</div>
-                <div class="product-img-box"><img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=400&q=80" alt="Pro 9"></div>
-                <div class="product-info">
-                    <h2 class="product-name">Perfume Imperial Velvet Spray</h2>
-                    <p class="product-price">C$1,450</p>
-                    <a href="#" class="btn-whatsapp" data-name="Perfume Imperial Velvet Spray">Ordenar Ya</a>
-                </div>
-            </div>
-
-            <!-- 10 -->
-            <div class="product-card">
-                <div class="product-img-box"><img src="https://images.unsplash.com/photo-1511556532299-8f662fc26c06?w=400&q=80" alt="Pro 10"></div>
-                <div class="product-info">
-                    <h2 class="product-name">Zapatillas Air Run Pro Neon</h2>
-                    <p class="product-price">C$1,380</p>
-                    <a href="#" class="btn-whatsapp" data-name="Zapatillas Air Run Pro Neon">Ordenar Ya</a>
-                </div>
-            </div>
-
-            <!-- 11 -->
-            <div class="product-card">
-                <div class="product-badge">En Descuento</div>
-                <div class="product-img-box"><img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400&q=80" alt="Pro 11"></div>
-                <div class="product-info">
-                    <h2 class="product-name">Tacones de Moda Velvet Teal</h2>
-                    <p class="product-price">C$1,100</p>
-                    <a href="#" class="btn-whatsapp" data-name="Tacones de Moda Velvet Teal">Ordenar Ya</a>
-                </div>
-            </div>
-
-            <!-- 12 -->
-            <div class="product-card">
-                <div class="product-img-box"><img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=400&q=80" alt="Pro 12"></div>
-                <div class="product-info">
-                    <h2 class="product-name">Zapatillas Soccer Turf Dynamic</h2>
-                    <p class="product-price">C$1,200</p>
-                    <a href="#" class="btn-whatsapp" data-name="Zapatillas Soccer Turf Dynamic">Ordenar Ya</a>
-                </div>
-            </div>
-
-            <!-- 13 -->
-            <div class="product-card">
-                <div class="product-badge">En Descuento</div>
-                <div class="product-img-box"><img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400&q=80" alt="Pro 13"></div>
-                <div class="product-info">
-                    <h2 class="product-name">Zapatillas Rainbow Street Wear</h2>
-                    <p class="product-price">C$1,700</p>
-                    <a href="#" class="btn-whatsapp" data-name="Zapatillas Rainbow Street Wear">Ordenar Ya</a>
-                </div>
-            </div>
-
-            <!-- 14 -->
-            <div class="product-card">
-                <div class="product-img-box"><img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400&q=80" alt="Pro 14"></div>
-                <div class="product-info">
-                    <h2 class="product-name">Zapatos Casuales Premium Leather Suede</h2>
-                    <p class="product-price">C$1,350</p>
-                    <a href="#" class="btn-whatsapp" data-name="Zapatos Casuales Premium Leather Suede">Ordenar Ya</a>
-                </div>
-            </div>
-
-            <!-- 15 -->
-            <div class="product-card">
-                <div class="product-badge">En Descuento</div>
-                <div class="product-img-box"><img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=400&q=80" alt="Pro 15"></div>
-                <div class="product-info">
-                    <h2 class="product-name">Zapatillas Nike Classic White-Red</h2>
-                    <p class="product-price">C$1,150</p>
-                    <a href="#" class="btn-whatsapp" data-name="Zapatillas Nike Classic White-Red">Ordenar Ya</a>
-                </div>
-            </div>
-
-            <!-- 16 -->
-            <div class="product-card">
-                <div class="product-img-box"><img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400&q=80" alt="Pro 16"></div>
-                <div class="product-info">
-                    <h2 class="product-name">Bolso de Mano Elegance Leather</h2>
-                    <p class="product-price">C$2,100</p>
-                    <a href="#" class="btn-whatsapp" data-name="Bolso de Mano Elegance Leather">Ordenar Ya</a>
-                </div>
-            </div>
-
-            <!-- 17 -->
-            <div class="product-card">
-                <div class="product-badge">En Descuento</div>
-                <div class="product-img-box"><img src="https://images.unsplash.com/photo-1607522370275-f14206abe5d3?w=400&q=80" alt="Pro 17"></div>
-                <div class="product-info">
-                    <h2 class="product-name">Zapatillas Urban Red Canvas</h2>
-                    <p class="product-price">C$850</p>
-                    <a href="#" class="btn-whatsapp" data-name="Zapatillas Urban Red Canvas">Ordenar Ya</a>
-                </div>
-            </div>
-
-            <!-- 18 -->
-            <div class="product-card">
-                <div class="product-img-box"><img src="https://images.unsplash.com/photo-1539185441755-769473a23570?w=400&q=80" alt="Pro 18"></div>
-                <div class="product-info">
-                    <h2 class="product-name">Zapatillas Casuales Tan Classic</h2>
-                    <p class="product-price">C$990</p>
-                    <a href="#" class="btn-whatsapp" data-name="Zapatillas Casuales Tan Classic">Ordenar Ya</a>
-                </div>
-            </div>
-
-            <!-- 19 -->
-            <div class="product-card">
-                <div class="product-badge">En Descuento</div>
-                <div class="product-img-box"><img src="https://images.unsplash.com/photo-1515955656352-a1fa3ffcd111?w=400&q=80" alt="Pro 19"></div>
-                <div class="product-info">
-                    <h2 class="product-name">Zapatillas Deportivas Neon Ocean</h2>
-                    <p class="product-price">C$1,420</p>
-                    <a href="#" class="btn-whatsapp" data-name="Zapatillas Deportivas Neon Ocean">Ordenar Ya</a>
-                </div>
-            </div>
-
-            <!-- 20 -->
-            <div class="product-card">
-                <div class="product-img-box"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80" alt="Pro 20"></div>
-                <div class="product-info">
-                    <h2 class="product-name">Zapatillas Active Fire Running</h2>
-                    <p class="product-price">C$1,290</p>
-                    <a href="#" class="btn-whatsapp" data-name="Zapatillas Active Fire Running">Ordenar Ya</a>
-                </div>
-            </div>
-
-        </div>
-    </main>
-
+    <!-- FOOTER -->
     <footer>
-        <p>Soporte de Ventas Directo: +505 7777-7777</p>
+        <div class="container">
+            <p>&copy; <span id="footer-year">2026</span> <span id="footer-shop-name">Store</span>. Todos los derechos reservados.</p>
+        </div>
     </footer>
 
-    <a href="#" class="floating-wa" id="generalWaBtn" target="_blank">
-        <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.411 0 11.981 0c3.184.001 6.177 1.242 8.426 3.496 2.249 2.254 3.487 5.251 3.486 8.439-.004 6.634-5.356 11.982-11.926 11.982-2.006-.002-3.975-.508-5.729-1.472L0 24zm6.59-4.846c1.62.962 3.377 1.47 5.32 1.472 5.378 0 9.754-4.372 9.757-9.743.002-2.602-1.012-5.05-2.859-6.898-1.847-1.848-4.3-2.863-6.904-2.864-5.385 0-9.761 4.372-9.764 9.744-.002 2.043.535 4.039 1.556 5.794l-1.023 3.732 3.817-1.001z"/></svg>
-    </a>
+    <!-- BOTÓN FLOTANTE WHATSAPP -->
+    <a href="#" id="wsp-float" class="wsp-floating" target="_blank" aria-label="Contacto directo por WhatsApp">
+        <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.713-1.457L0 24zm6.59-4.846c1.6.95 3.498 1.451 5.44 1.452 5.4 0 9.794-4.394 9.796-9.793 0-2.614-1.017-5.071-2.865-6.922-1.848-1.85-4.306-2.868-6.92-2.869-5.404 0-9.802 4.394-9.805 9.794-.001 1.97.514 3.893 1.496 5.493l-.992 3.623 3.714-.974zm11.232-4.13c-.302-.15-.1.79-.1.25s-.377-.425-.63-.55c-.252-.125-1.493-.615-1.953-.827-.46-.21-.794-.314-1.128.188-.334.502-1.296 1.632-1.589 1.966-.294.335-.588.376-.89.225-.302-.15-1.273-.47-2.425-1.494-.897-.8-1.502-1.787-1.678-2.088-.176-.302-.019-.465.13-.614.136-.135.302-.35.454-.526.15-.175.2-.301.302-.502.102-.2.05-.376-.025-.526-.075-.15-.627-1.512-.86-2.072-.226-.546-.477-.473-.654-.482t-.36-.01c-.127 0-.335.049-.512.242-.177.194-.675.66-0.675 1.608 0 .949.69 1.867.787 2.001.096.133 1.357 2.071 3.287 2.903.459.198.817.316 1.097.405.461.147.88.126 1.212.077.37-.055 1.128-.462 1.285-.908.156-.447.156-.831.109-.911-.048-.08-.176-.125-.478-.275z"/></svg>
+     </a>
 
+    <!-- ==========================================================================
+       8. MOTOR JAVASCRIPT & CONFIGURACIÓN BASE DE DATOS LOCAL
+       ========================================================================== -->
     <script>
-        const WA_TEL = "50577777777";
-        document.querySelectorAll('.btn-whatsapp').forEach(b => {
-            b.href = `https://wa.me/${WA_TEL}?text=${encodeURIComponent('Hola! Me interesa comprar el producto: ' + b.getAttribute('data-name'))}`;
-            b.setAttribute('target', '_blank');
+        /* ⚙️ PANEL DE CONFIGURACIÓN PRINCIPAL (Edita esta sección en minutos) */
+        const CONFIG = {
+            // Número telefónico: Código país (Nicaragua: 505) + número, sin espacios ni "+"
+            whatsappPhone: "50588888888", 
+            
+            // Datos del negocio
+            shopName: "Nova Premium Store",
+            shopSlogan: "Ofertas exclusivas en tecnología y moda todos los días.",
+            heroBanner: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1600&q=80",
+            
+            // Datos del Local físico
+            direccion: "Costado Oeste del Parque Central, 1c. Al Norte, Ocotal, Nicaragua",
+            horario: "Lunes a Sábado: 8:30 AM - 6:30 PM",
+            // Puedes usar una URL de imagen de tu tienda, o un link embebido (src) de Google Maps iframe:
+            mapUrlOrImage: "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=800&q=80",
+            
+            // Mensaje por defecto para el botón flotante general
+            globalWspMessage: "Hola, vengo de su sitio web y me gustaría recibir atención personalizada."
+        };
+
+        /* 🎞️ PRODUCTOS DEL CARRUSEL (Slider Destacados superiores) */
+        const DESTACADOS = [
+            {
+                nombre: "iPhone 15 Pro Max Titanium",
+                precio: 42500,
+                badge: "🔥 OFERTA TOP",
+                imagen: "https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=1200&q=80"
+            },
+            {
+                nombre: "PlayStation 5 Slim Edition",
+                precio: 18900,
+                badge: "🚀 MÁS VENDIDO",
+                imagen: "https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=1200&q=80"
+            },
+            {
+                nombre: "MacBook Air M3 13''",
+                precio: 38000,
+                badge: "⚡ RECOMENDADO",
+                imagen: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1200&q=80"
+            }
+        ];
+
+        /* 🛍️ ARRAY PRINCIPAL: MÍNIMO 20 PRODUCTOS PARA EL CATÁLOGO */
+        const PRODUCTOS = [
+            { id: 1, nombre: "Smartwatch Ultra Serie 9", precio: 1450, badge: "🔥 Oferta", stock: "Stock Limitado", img: "https://images.unsplash.com/photo-1434494878577-86c23bcb06b9?auto=format&fit=crop&w=500&q=80" },
+            { id: 2, nombre: "Auriculares Bluetooth Pro ANC", precio: 850, badge: "⭐ Más vendido", stock: "Últimas unidades", img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=500&q=80" },
+            { id: 3, nombre: "Gafas de Sol Aviador Clásicas", precio: 620, badge: "🚀 Nuevo", stock: "Disponible", img: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=500&q=80" },
+            { id: 4, nombre: "Perfume Bleu Intenso de Chanel", precio: 3200, badge: "💸 Rebaja", stock: "Pocas piezas", img: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=500&q=80" },
+            { id: 5, nombre: "Billetera Minimalista de Cuero", precio: 450, badge: "", stock: "Envío rápido", img: "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=500&q=80" },
+            { id: 6, nombre: "Mochila Impermeable para Laptop", precio: 1100, badge: "🔥 Oferta", stock: "Stock Limitado", img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=500&q=80" },
+            { id: 7, nombre: "Teclado Mecánico RGB Switch Red", precio: 1950, badge: "🚀 Nuevo", stock: "Disponible", img: "https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?auto=format&fit=crop&w=500&q=80" },
+            { id: 8, nombre: "Mouse Gamer Inalámbrico 26K DPI", precio: 1200, badge: "⭐ Más vendido", stock: "Últimas unidades", img: "https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=500&q=80" },
+            { id: 9, nombre: "Cargador Carga Rápida GaN 65W", precio: 580, badge: "", stock: "Entrega Inmediata", img: "https://images.unsplash.com/photo-1619183921873-be99bc220ecf?auto=format&fit=crop&w=500&q=80" },
+            { id: 10, nombre: "Cámara Web UltraHD 4K Pro", precio: 2400, badge: "🔥 Oferta", stock: "Pocas piezas", img: "https://images.unsplash.com/photo-1603184017968-963e59546df0?auto=format&fit=crop&w=500&q=80" },
+            { id: 11, nombre: "Silla Gamer Ergonómica Black", precio: 6800, badge: "💸 Rebaja", stock: "Bajo Pedido", img: "https://images.unsplash.com/photo-1598550476439-6847785fce6e?auto=format&fit=crop&w=500&q=80" },
+            { id: 12, nombre: "Monitor Curvo 27'' 165Hz", precio: 7900, badge: "🚀 Nuevo", stock: "Stock Limitado", img: "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=500&q=80" },
+            { id: 13, nombre: "Disco Duro Sólido SSD NVMe 1TB", precio: 2150, badge: "⭐ Más vendido", stock: "Disponible", img: "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=500&q=80" },
+            { id: 14, nombre: "Termo Térmico Acero Inoxidable", precio: 490, badge: "", stock: "Envío Gratis", img: "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=500&q=80" },
+            { id: 15, nombre: "Lámpara de Escritorio LED Inteligente", precio: 750, badge: "🚀 Nuevo", stock: "Últimas unidades", img: "https://images.unsplash.com/photo-1534073828943-f801091bb18c?auto=format&fit=crop&w=500&q=80" },
+            { id: 16, nombre: "Estación de Carga 3 en 1 Apple", precio: 980, badge: "🔥 Oferta", stock: "Pocas piezas", img: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=500&q=80" },
+            { id: 17, nombre: "Powerbank Portátil 20,000mAh", precio: 890, badge: "", stock: "Disponible", img: "https://images.unsplash.com/photo-1609592424085-f6df41c2c366?auto=format&fit=crop&w=500&q=80" },
+            { id: 18, nombre: "Trípode para Creadores de Contenido", precio: 650, badge: "💸 Rebaja", stock: "Envío Rápido", img: "https://images.unsplash.com/photo-1603184017968-963e59546df0?auto=format&fit=crop&w=500&q=80" },
+            { id: 19, nombre: "Hub USB-C Multipuertos 7 en 1", precio: 720, badge: "⭐ Más vendido", stock: "Últimas unidades", img: "https://images.unsplash.com/photo-1547082299-de196ea013d6?auto=format&fit=crop&w=500&q=80" },
+            { id: 20, nombre: "Soporte de Aluminio para Laptop", precio: 480, badge: "🚀 Nuevo", stock: "Disponible", img: "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=500&q=80" }
+        ];
+
+        /* ==========================================================================
+           LÓGICA DEL MOTOR DE RENDERIZADO Y COMPORTAMIENTOS
+           ========================================================================== */
+        document.addEventListener("DOMContentLoaded", () => {
+            // 1. Cargar Configuración General en DOM
+            document.getElementById("shop-name").textContent = CONFIG.shopName;
+            document.getElementById("footer-shop-name").textContent = CONFIG.shopName;
+            document.getElementById("shop-slogan").textContent = CONFIG.shopSlogan;
+            document.getElementById("hero-section").style.backgroundImage = `url('${CONFIG.heroBanner}')`;
+            document.getElementById("info-direccion").textContent = CONFIG.direccion;
+            document.getElementById("info-horario").textContent = CONFIG.horario;
+            document.getElementById("footer-year").textContent = new Date().getFullYear();
+            
+            // Renderizar Mapa (Soporta iframe crudo o URLs de Imagen normal)
+            const mapBox = document.getElementById("info-mapa-box");
+            if(CONFIG.mapUrlOrImage.startsWith("http") && CONFIG.mapUrlOrImage.includes("google.com/maps")) {
+                mapBox.innerHTML = `<iframe src="${CONFIG.mapUrlOrImage}" allowfullscreen="" loading="lazy"></iframe>`;
+            } else {
+                mapBox.innerHTML = `<img src="${CONFIG.mapUrlOrImage}" alt="Ubicación comercial">`;
+            }
+
+            // Configurar botón flotante de WhatsApp
+            document.getElementById("wsp-float").href = `https://wa.me/${CONFIG.whatsappPhone}?text=${encodeURIComponent(CONFIG.globalWspMessage)}`;
+
+            // 2. Renderizar Slider/Carrusel Dinámicamente
+            const sliderWrapper = document.getElementById("slider-wrapper");
+            let slideHtml = "";
+            let dotsHtml = "";
+            
+            DESTACADOS.forEach((item, index) => {
+                const activeClass = index === 0 ? "active" : "";
+                const msgWsp = encodeURIComponent(`Hola, estoy interesado en la oferta destacada: *${item.nombre}*`);
+                
+                slideHtml += `
+                    <div class="slide ${activeClass}" style="background-image: url('${item.imagen}')">
+                        <div class="slide-content">
+                            <span class="badge">${item.badge}</span>
+                            <h3>${item.nombre}</h3>
+                            <div class="slide-price">C$ ${item.precio.toLocaleString('en-US')}</div>
+                            <a href="https://wa.me/${CONFIG.whatsappPhone}?text=${msgWsp}" target="_blank" class="btn-primary">Comprar ahora</a>
+                        </div>
+                    </div>
+                `;
+                dotsHtml += `<div class="dot ${activeClass}" onclick="setSlide(${index})"></div>`;
+            });
+            sliderWrapper.innerHTML = slideHtml + `<div class="slider-dots">${dotsHtml}</div>`;
+
+            // Iniciar ciclo del slider automático
+            initSlider();
+
+            // 3. Renderizar Catálogo Completo (Grid de 20 Productos)
+            const gridProductos = document.getElementById("grid-productos");
+            gridProductos.innerHTML = ""; // Limpiar estructura fija
+
+            PRODUCTOS.forEach(prod => {
+                const badgeHTML = prod.badge ? `<span class="badge card-badge">${prod.badge}</span>` : "";
+                const textMensaje = encodeURIComponent(`Hola, quiero más información sobre el producto: *${prod.nombre}* con valor de C$${prod.precio.toLocaleString('en-US')}`);
+                const urlWhatsapp = `https://wa.me/${CONFIG.whatsappPhone}?text=${textMensaje}`;
+
+                const card = document.createElement("article");
+                card.className = "product-card";
+                card.innerHTML = `
+                    <div class="img-wrapper">
+                        ${badgeHTML}
+                        <img src="${prod.img}" alt="${prod.nombre}" loading="lazy">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">${prod.nombre}</h3>
+                        <span class="product-stock">${prod.stock || 'Disponible'}</span>
+                        <div class="product-price-row">
+                            <span class="price-label">Precio</span>
+                            <div class="price-value">C$ ${prod.precio.toLocaleString('en-US')}</div>
+                        </div>
+                        <a href="${urlWhatsapp}" target="_blank" class="btn-whatsapp">
+                            <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.713-1.457L0 24zm6.59-4.846c1.6.95 3.498 1.451 5.44 1.452 5.4 0 9.794-4.394 9.796-9.793 0-2.614-1.017-5.071-2.865-6.922-1.848-1.85-4.306-2.868-6.92-2.869-5.404 0-9.802 4.394-9.805 9.794-.001 1.97.514 3.893 1.496 5.493l-.992 3.623 3.714-.974zm11.232-4.13c-.302-.15-.1.79-.1.25s-.377-.425-.63-.55c-.252-.125-1.493-.615-1.953-.827-.46-.21-.794-.314-1.128.188-.334.502-1.296 1.632-1.589 1.966-.294.335-.588.376-.89.225-.302-.15-1.273-.47-2.425-1.494-.897-.8-1.502-1.787-1.678-2.088-.176-.302-.019-.465.13-.614.136-.135.302-.35.454-.526.15-.175.2-.301.302-.502.102-.2.05-.376-.025-.526-.075-.15-.627-1.512-.86-2.072-.226-.546-.477-.473-.654-.482t-.36-.01c-.127 0-.335.049-.512.242-.177.194-.675.66-0.675 1.608 0 .949.69 1.867.787 2.001.096.133 1.357 2.071 3.287 2.903.459.198.817.316 1.097.405.461.147.88.126 1.212.077.37-.055 1.128-.462 1.285-.908.156-.447.156-.831.109-.911-.048-.08-.176-.125-.478-.275z"/></svg>
+                            Consultar por WhatsApp
+                        </a>
+                    </div>
+                `;
+                gridProductos.appendChild(card);
+            });
         });
-        document.getElementById('generalWaBtn').href = `https://wa.me/${WA_TEL}?text=${encodeURIComponent('Hola, deseo realizar una consulta general sobre el catálogo neón.')}`;
+
+        /* CONTROLADOR DE CARRUSEL (AUTOPLAY) */
+        let currentSlideIndex = 0;
+        let sliderInterval;
+
+        function initSlider() {
+            sliderInterval = setInterval(() => {
+                moveSlide(1);
+            }, 5000); // Cambio automático de slide cada 5 segundos
+        }
+
+        function moveSlide(direction) {
+            const slides = document.querySelectorAll(".slide");
+            const dots = document.querySelectorAll(".dot");
+            if(slides.length === 0) return;
+
+            slides[currentSlideIndex].classList.remove("active");
+            dots[currentSlideIndex].classList.remove("active");
+
+            currentSlideIndex = (currentSlideIndex + direction + slides.length) % slides.length;
+
+            slides[currentSlideIndex].classList.add("active");
+            dots[currentSlideIndex].classList.add("active");
+        }
+
+        function setSlide(index) {
+            clearInterval(sliderInterval);
+            const slides = document.querySelectorAll(".slide");
+            const dots = document.querySelectorAll(".dot");
+            
+            slides[currentSlideIndex].classList.remove("active");
+            dots[currentSlideIndex].classList.remove("active");
+
+            currentSlideIndex = index;
+
+            slides[currentSlideIndex].classList.add("active");
+            dots[currentSlideIndex].classList.add("active");
+            initSlider(); // Reiniciar intervalo tras interacción del usuario
+        }
     </script>
 </body>
 </html>
